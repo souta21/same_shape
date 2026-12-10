@@ -27,5 +27,5 @@ python3 -m http.server 8765
 
 ## 公開
 
-GitHub Pages（`https://<ユーザー名>.github.io/onaji-katachi/`）。
+GitHub Pages（`https://<ユーザー名>.github.io/same_shape/`）。
 ユーザー名がちがう場合は `index.html` の `og:url` と `og:image` を直す。

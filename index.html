@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>おなじカタチ｜同じ形に分けるパズル</title>
+<meta name="description" content="図形を、ぜんぶ同じ形のピースに分けるパズル。答えは必ず1つ。飛び地ありのスペシャルステージも。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="おなじカタチ｜同じ形に分けるパズル">
+<meta property="og:description" content="図形を、ぜんぶ同じ形のピースに分けるパズル。答えは必ず1つ。飛び地ありのスペシャルステージも。">
+<meta property="og:url" content="https://souta21.github.io/onaji-katachi/">
+<meta property="og:image" content="https://souta21.github.io/onaji-katachi/img/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'%3E%3Crect width='1' height='1' fill='%23ff9f80'/%3E%3Crect x='1' width='1' height='1' fill='%237cc6fe'/%3E%3Crect y='1' width='1' height='1' fill='%23a3e07c'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%23ffd166'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>おなじ<span>カタチ</span></h1>
+    <div class="stats">
+      <div>ステージ <b id="stage">1</b></div>
+      <div>タイム <b id="time">0:00</b></div>
+      <div>クリア <b id="cleared">0</b></div>
+    </div>
+  </header>
+
+  <div class="modes" id="modes">
+    <button class="mode" data-mode="normal">ふつう</button>
+    <button class="mode" data-mode="hard">むずかしい</button>
+    <button class="mode special" data-mode="special">★ スペシャル（飛び地あるかも）</button>
+  </div>
+
+  <div class="task" id="task">
+    <div><div id="taskText"></div><div class="note" id="note"></div></div>
+  </div>
+  <div class="palette" id="palette"></div>
+
+  <div class="board" id="board">
+    <canvas id="cv"></canvas>
+    <div class="loading" id="loading">答えが1つだけの問題をさがしています…</div>
+    <div class="overlay" id="overlay">
+      <div class="card">
+        <h2>せいかい！</h2>
+        <p id="clearText"></p>
+        <button class="btn primary" id="nextBtn">次のステージへ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="msg" id="msg"></div>
+
+  <div class="tools">
+    <button class="btn" id="undoBtn">↶ 戻す</button>
+    <button class="btn" id="clearBtn">ぜんぶ消す</button>
+    <button class="btn" id="hintBtn">ヒント</button>
+    <button class="btn" id="ansBtn">答えを見る</button>
+    <button class="btn" id="skipBtn">別の問題</button>
+  </div>
+
+  <details>
+    <summary>あそびかた・ルール</summary>
+    ・太い線で囲まれた図形を、<b>ぜんぶ同じ形・同じ大きさ</b>のピースに分けます。<br>
+    ・色をえらんでマスをクリック（ドラッグで連続塗り）。同じ色のマスを押すと消せます。<br>
+    ・<b>答えはどの問題も1つだけ</b>です（出題前にコンピュータが全部の分け方を調べています）。<br>
+    ・<b>向きについて</b>：ピースは<b>回転させて置かれていることがあります</b>（90度・180度・270度。回した形は同じ形）。
+      ただし<b>左右反転（裏返し）はなし</b>です。裏返した形は別の形としてあつかいます。<br>
+    ・<b>ふつう／むずかしい</b>：ピースの形はヒミツ。マスはたて・よこでつながった形です。<br>
+    ・<b>スペシャル</b>：ピースの形はヒミツ。ピースに<b>飛び地（離れた部分）があるかもしれません</b>（ない問題もあります）。図形全体はひとまとまりです。
+      飛び地があるときは、離れた部分どうしの位置関係も含めて、全部のピースが同じ形になるように塗ってください。どちらの場合も答えは1つだけです。<br>
+    ・キーボード：数字キーで色、0 で消しゴム、Z で戻す。
+  </details>
+</div>
+
+<script src="js/shapes.js"></script>
+<script src="js/solver.js"></script>
+<script src="js/generator.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
